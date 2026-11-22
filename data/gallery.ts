@@ -36,6 +36,26 @@ export type GalleryPhoto = {
 };
 
 export const gallery: Record<string, GalleryPhoto[]> = {
+  "cpc-11-enterprise-and-b2b-sales": [
+    {
+      "src": "/images/gallery/cpc-11-enterprise-and-b2b-sales/group-over-coffee.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Five attendees seated together at a mall café table with coffee and pastries"
+    },
+    {
+      "src": "/images/gallery/cpc-11-enterprise-and-b2b-sales/conversation-around-table.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Attendees in conversation around a wooden table, with a speaker showing a booklet"
+    },
+    {
+      "src": "/images/gallery/cpc-11-enterprise-and-b2b-sales/conversation-portrait.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Attendees leaning in to discuss a booklet during the conversation"
+    }
+  ],
   "cpc-02-from-chaos-to-flow": [
     {
       "src": "/images/gallery/cpc-02-from-chaos-to-flow/recap-collage.jpg",

@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="bg-forest text-cream">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo tone="light" />
+          <Logo layout="stack" tone="light" />
           <p className="mt-6 font-display text-2xl font-semibold">{siteConfig.tagline}</p>
           <p className="mt-2 text-saffron">{siteConfig.philosophy.join(" ")}</p>
         </div>

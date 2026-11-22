@@ -7,6 +7,19 @@ import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { Logo } from "./Logo";
 
+function JoinLink({ href, className }: { href: string; className: string }) {
+  const external = /^https?:\/\//.test(href);
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      Join the Community
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      Join the Community
+    </Link>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
   // The menu is "open" only for the route it was opened on, so it closes
@@ -18,7 +31,9 @@ export function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const links = siteConfig.nav.filter((n) => n.href !== "/join");
-  const join = siteConfig.nav.find((n) => n.href === "/join");
+  // "Join the Community" opens the registration form (Google Form) in a new tab.
+  // If no form URL is configured it falls back to the /join page.
+  const joinHref = siteConfig.registrationUrl || "/join";
 
   return (
     <header className="sticky top-0 z-50 border-b border-sand/70 bg-cream/90 backdrop-blur-md">
@@ -30,7 +45,7 @@ export function Header() {
       </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
         <Link href="/" aria-label="Chai Par Charcha — home">
-          <Logo />
+          <Logo priority />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
@@ -48,14 +63,10 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          {join && (
-            <Link
-              href={join.href}
-              className="ml-2 rounded-full bg-forest px-5 py-2.5 text-[0.95rem] font-semibold text-cream shadow-card transition hover:bg-forest-deep"
-            >
-              Join the Community
-            </Link>
-          )}
+          <JoinLink
+            href={joinHref}
+            className="ml-2 rounded-full bg-forest px-5 py-2.5 text-[0.95rem] font-semibold text-cream shadow-card transition hover:bg-forest-deep"
+          />
         </nav>
 
         <button
@@ -90,16 +101,12 @@ export function Header() {
                 </Link>
               </li>
             ))}
-            {join && (
-              <li className="pt-3">
-                <Link
-                  href={join.href}
-                  className="block rounded-full bg-forest px-5 py-3.5 text-center text-lg font-semibold text-cream"
-                >
-                  Join the Community
-                </Link>
-              </li>
-            )}
+            <li className="pt-3">
+              <JoinLink
+                href={joinHref}
+                className="block rounded-full bg-forest px-5 py-3.5 text-center text-lg font-semibold text-cream"
+              />
+            </li>
           </ul>
         </nav>
       )}

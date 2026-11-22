@@ -1,52 +1,83 @@
+import Image from "next/image";
 import { siteConfig } from "@/data/site-config";
-import { ChaiGlass } from "./ChaiGlass";
+
+/** The official logo artwork (transparent PNG, cropped to the artwork). */
+const LOGO = {
+  src: "/images/brand/chai-par-charcha-logo.png",
+  width: 1000,
+  height: 589,
+  alt: "Chai Par Charcha",
+};
 
 type Props = {
-  variant?: "inline" | "stacked";
+  /** "row": logo with the Hindi tagline beside it (header). "stack": tagline below (hero, footer). */
+  layout?: "row" | "stack";
+  size?: "md" | "lg";
+  /** Use "light" on dark backgrounds — the logo is placed on a cream badge. */
   tone?: "dark" | "light";
+  priority?: boolean;
   className?: string;
 };
 
-/**
- * Wordmark built from the chai-glass motif. To use the official logo artwork
- * instead, drop it into /public/images/brand and swap this component's
- * contents for a next/image — every page uses this one component.
- */
-export function Logo({ variant = "inline", tone = "dark", className = "" }: Props) {
-  const text = tone === "dark" ? "text-coffee" : "text-cream";
-  const sub = tone === "dark" ? "text-chai-dark" : "text-saffron";
+const heights = {
+  row: { md: "h-14 sm:h-16", lg: "h-20" },
+  stack: { md: "h-20", lg: "h-28 sm:h-32" },
+};
 
-  if (variant === "stacked") {
+/**
+ * The Chai Par Charcha logo plus the Hindi tagline, always shown together.
+ * To change the artwork, replace public/images/brand/chai-par-charcha-logo.png
+ * (and update width/height above if the proportions change).
+ */
+export function Logo({
+  layout = "row",
+  size = "md",
+  tone = "dark",
+  priority = false,
+  className = "",
+}: Props) {
+  const light = tone === "light";
+  const image = (
+    <Image
+      src={LOGO.src}
+      alt={LOGO.alt}
+      width={LOGO.width}
+      height={LOGO.height}
+      sizes="200px"
+      priority={priority}
+      className={`${heights[layout][size]} w-auto`}
+    />
+  );
+
+  const tagline = (
+    <span
+      lang="hi"
+      className={`font-medium leading-snug ${
+        layout === "row" ? "text-[0.7rem] sm:text-sm" : "text-sm sm:text-base"
+      } ${light ? "text-saffron" : "text-chai-dark"}`}
+    >
+      {siteConfig.taglineHindi}
+    </span>
+  );
+
+  if (layout === "stack") {
     return (
-      <div className={`flex flex-col items-center text-center ${className}`}>
-        <ChaiGlass className="h-16 w-auto" steam={false} />
-        <p
-          className={`mt-2 font-display text-2xl font-extrabold uppercase leading-[0.95] tracking-tight ${text}`}
-        >
-          Chai Par
-          <br />
-          Charcha
-        </p>
-        <p lang="hi" className={`mt-1.5 text-xs font-medium ${sub}`}>
-          {siteConfig.taglineHindi}
-        </p>
-      </div>
+      <span className={`inline-flex flex-col items-start gap-2 ${className}`}>
+        {light ? (
+          <span className="rounded-2xl bg-cream px-4 py-3">{image}</span>
+        ) : (
+          image
+        )}
+        {tagline}
+      </span>
     );
   }
 
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <ChaiGlass className="h-10 w-auto" steam={false} />
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-display text-[1.05rem] font-extrabold uppercase tracking-tight ${text}`}
-        >
-          Chai Par Charcha
-        </span>
-        <span lang="hi" className={`mt-1 text-[0.68rem] font-medium ${sub}`}>
-          {siteConfig.taglineHindi}
-        </span>
-      </span>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      {light ? <span className="rounded-xl bg-cream px-2.5 py-1.5">{image}</span> : image}
+      <span aria-hidden className={`hidden h-8 w-px sm:block ${light ? "bg-cream/30" : "bg-sand"}`} />
+      <span className="max-w-[7.5rem] sm:max-w-none">{tagline}</span>
     </span>
   );
 }

@@ -36,7 +36,7 @@ export function Hero({ next }: { next: CpcEvent | null }) {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:pb-28 lg:pt-24">
         <div className={onPhoto ? "text-cream" : "text-coffee"}>
           <div className="rise-in">
-            <Logo tone={onPhoto ? "light" : "dark"} />
+            <Logo layout="stack" size="lg" tone={onPhoto ? "light" : "dark"} />
           </div>
           <h1 className="rise-in rise-in-2 mt-8 font-display text-5xl font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
             Great Ideas Start <span className={onPhoto ? "text-saffron" : "text-burnt"}>Over Chai.</span>
