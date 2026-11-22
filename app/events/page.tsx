@@ -11,18 +11,29 @@ import { getEvents } from "@/lib/events";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Events",
+  title: "Events & Meetups in Noida",
   description:
-    "Upcoming and past Chai Par Charcha conversations — dates, venues, speakers and themes.",
+    "Upcoming and past Chai Par Charcha (Chai Pe Charcha) meetups in Noida — dates, venues, speakers and discussion themes.",
   alternates: { canonical: "/events" },
 };
 
-function eventJsonLd(e: CpcEvent) {
+/** "11:00 AM" + "2026-11-21" -> "2026-11-21T11:00:00+05:30" (falls back to the date alone). */
+function startDate(e: CpcEvent): string | undefined {
+  if (!e.dateISO) return undefined;
+  const m = e.time?.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if (!m) return e.dateISO;
+  let h = Number(m[1]) % 12;
+  if (m[3].toUpperCase() === "PM") h += 12;
+  return `${e.dateISO}T${String(h).padStart(2, "0")}:${m[2]}:00+05:30`;
+}
+
+function eventJsonLd(e: CpcEvent, upcoming: boolean) {
   return {
     "@context": "https://schema.org",
     "@type": "Event",
     name: `Chai Par Charcha #${e.number}: ${e.title}`,
-    startDate: e.dateISO,
+    startDate: startDate(e),
+    eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     ...(e.summary ? { description: e.summary } : {}),
     ...(e.venue
@@ -30,12 +41,15 @@ function eventJsonLd(e: CpcEvent) {
           location: {
             "@type": "Place",
             name: e.venue.name,
-            ...(e.venue.address ? { address: e.venue.address } : {}),
+            address: e.venue.address ?? siteConfig.seo.locality,
           },
         }
       : {}),
     image: [new URL(e.posters[0].src, siteConfig.url).toString()],
-    organizer: { "@type": "Organization", name: siteConfig.organisation.name },
+    organizer: { "@type": "Organization", name: siteConfig.organisation.name, url: siteConfig.url },
+    ...(upcoming && siteConfig.registrationUrl
+      ? { url: siteConfig.registrationUrl }
+      : {}),
   };
 }
 
@@ -62,15 +76,6 @@ export default function EventsPage() {
           <div className="space-y-20">
             {upcoming.map((e, i) => (
               <FeaturedEvent key={e.slug} event={e} priority={i === 0} />
-            ))}
-            {upcoming.filter((e) => e.dateISO).map((e) => (
-              <script
-                key={`ld-${e.slug}`}
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(eventJsonLd(e)).replace(/</g, "\\u003c"),
-                }}
-              />
             ))}
           </div>
         ) : (
@@ -104,6 +109,18 @@ export default function EventsPage() {
           </div>
         </div>
       </section>
+
+      {[...upcoming.map((e) => [e, true] as const), ...past.map((e) => [e, false] as const)]
+        .filter(([e]) => e.dateISO)
+        .map(([e, isUp]) => (
+          <script
+            key={`ld-${e.slug}`}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(eventJsonLd(e, isUp)).replace(/</g, "\\u003c"),
+            }}
+          />
+        ))}
 
       <JoinSection event={next} />
     </>

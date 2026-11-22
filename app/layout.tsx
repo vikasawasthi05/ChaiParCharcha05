@@ -10,33 +10,34 @@ import { siteConfig } from "@/data/site-config";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: siteConfig.seo.homeTitle,
     template: `%s · ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: siteConfig.seo.homeDescription,
   applicationName: siteConfig.name,
-  keywords: [
-    "Chai Par Charcha",
-    "community",
-    "conversations",
-    "meetup",
-    "Noida",
-    "Pivot With Purpose",
-  ],
+  keywords: [...siteConfig.seo.keywords],
+  authors: [{ name: siteConfig.organisation.name }],
+  creator: siteConfig.organisation.name,
+  publisher: siteConfig.organisation.name,
+  category: "community",
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     locale: "en_IN",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: siteConfig.seo.homeTitle,
+    description: siteConfig.seo.homeDescription,
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: siteConfig.seo.homeTitle,
+    description: siteConfig.seo.homeDescription,
   },
   alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  ...(siteConfig.seo.googleVerification
+    ? { verification: { google: siteConfig.seo.googleVerification } }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -45,15 +46,40 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const linkedin = siteConfig.social.linkedin;
+const instagram = siteConfig.social.instagram;
+
 const organisationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteConfig.url}/#organization`,
   name: siteConfig.name,
+  alternateName: siteConfig.seo.alternateNames,
   slogan: siteConfig.tagline,
   description: siteConfig.description,
   url: siteConfig.url,
+  logo: new URL("/images/brand/chai-par-charcha-logo.png", siteConfig.url).toString(),
+  areaServed: {
+    "@type": "City",
+    name: siteConfig.seo.locality,
+  },
+  sameAs: [linkedin, instagram].filter(Boolean),
   parentOrganization: { "@type": "Organization", name: siteConfig.organisation.name },
 };
+
+// Tells search engines the site's name and its alternate spellings.
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteConfig.url}/#website`,
+  name: siteConfig.name,
+  alternateName: siteConfig.seo.alternateNames,
+  url: siteConfig.url,
+  inLanguage: "en-IN",
+  publisher: { "@id": `${siteConfig.url}/#organization` },
+};
+
+const jsonLd = [organisationJsonLd, websiteJsonLd];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -63,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           // escape "<" so the JSON can never close the script tag
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organisationJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
         <Header />

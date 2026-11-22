@@ -15,9 +15,47 @@ export const siteConfig = {
   description:
     "Chai Par Charcha is a growing community where conversations evolve into collaborations, ideas become initiatives, and relationships become catalysts for lasting impact.",
 
+  /**
+   * Search-engine settings. Edit here to change how the site appears in Google.
+   * Keep the title under ~60 characters and the description under ~160.
+   */
+  seo: {
+    homeTitle: "Chai Par Charcha | Chai Pe Charcha Meetups in Noida",
+    homeDescription:
+      "Chai Par Charcha (Chai Pe Charcha): a Noida community for meaningful conversations and collective action. Explore our meetups and join the next one.",
+    /** Other spellings people search for — also used as structured-data alternate names. */
+    alternateNames: [
+      "Chai Pe Charcha",
+      "Chai Par Charcha Noida",
+      "Chai Pe Charcha Noida",
+      "चाय पर चर्चा",
+      "चाय पे चर्चा",
+    ],
+    keywords: [
+      "Chai Par Charcha",
+      "Chai Pe Charcha",
+      "Chai Par Charcha Noida",
+      "Chai Pe Charcha Noida",
+      "चाय पर चर्चा",
+      "चाय पे चर्चा",
+      "Chai Par Charcha community",
+      "chai charcha meetup",
+      "community meetup Noida",
+      "startup and entrepreneur meetup Noida",
+      "networking over chai",
+      "Pivot With Purpose",
+      "Where Ideas Find a Voice",
+    ],
+    locality: "Noida",
+    region: "Uttar Pradesh",
+    country: "IN",
+    /** Google Search Console "HTML tag" verification code (optional). Or set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION. */
+    googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+  },
+
   /** Canonical site URL. Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is final. */
   url:
-    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.NEXT_PUBLIC_SITE_URL ||
     (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"),
 
   /**

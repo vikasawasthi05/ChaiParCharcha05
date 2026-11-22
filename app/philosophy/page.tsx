@@ -10,7 +10,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Our Philosophy",
   description:
-    "Why Chai Par Charcha exists: our purpose, vision, mission and the beliefs that shape every conversation.",
+    "Why Chai Par Charcha (Chai Pe Charcha) exists: our purpose, vision, mission and the beliefs behind every conversation.",
   alternates: { canonical: "/philosophy" },
 };
 

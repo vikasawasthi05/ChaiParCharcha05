@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Handshake, MessageCircle, Sprout } from "lucide-react";
@@ -7,10 +8,17 @@ import { JoinSection } from "@/components/JoinSection";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ButtonLink } from "@/components/Button";
 import { ChaiGlass } from "@/components/ChaiGlass";
+import { siteConfig } from "@/data/site-config";
 import { eventLabel, getAlbums, getEvents } from "@/lib/events";
 
 // Re-check hourly so an event moves from "upcoming" to "past" on its own.
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: { absolute: siteConfig.seo.homeTitle },
+  description: siteConfig.seo.homeDescription,
+  alternates: { canonical: "/" },
+};
 
 const pillars = [
   {

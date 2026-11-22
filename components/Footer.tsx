@@ -82,7 +82,8 @@ export function Footer() {
       </div>
       <div className="border-t border-cream/15">
         <p className="mx-auto max-w-6xl px-5 py-5 text-sm text-cream/65 sm:px-8">
-          © {range} {siteConfig.name}. A community initiative by {org.name}. All rights reserved.
+          © {range} {siteConfig.name} (also searched as Chai Pe Charcha · <span lang="hi">चाय पर चर्चा</span>
+          ). A community initiative by {org.name}. All rights reserved.
         </p>
       </div>
     </footer>
