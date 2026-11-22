@@ -20,35 +20,25 @@ export const siteConfig = {
    * Keep the title under ~60 characters and the description under ~160.
    */
   seo: {
-    homeTitle: "Chai Par Charcha | Chai Pe Charcha Meetups in Noida",
+    homeTitle: "Chai Par Charcha | Chai Pe Charcha Community Conversations",
     homeDescription:
-      "Chai Par Charcha (Chai Pe Charcha): a Noida community for meaningful conversations and collective action. Explore our meetups and join the next one.",
+      "Chai Par Charcha (Chai Pe Charcha): a growing community for meaningful conversations, diverse ideas and collective action. Explore events and join in.",
     /** Other spellings people search for — also used as structured-data alternate names. */
-    alternateNames: [
-      "Chai Pe Charcha",
-      "Chai Par Charcha Noida",
-      "Chai Pe Charcha Noida",
-      "चाय पर चर्चा",
-      "चाय पे चर्चा",
-    ],
+    alternateNames: ["Chai Pe Charcha", "चाय पर चर्चा", "चाय पे चर्चा"],
     keywords: [
       "Chai Par Charcha",
       "Chai Pe Charcha",
-      "Chai Par Charcha Noida",
-      "Chai Pe Charcha Noida",
       "चाय पर चर्चा",
       "चाय पे चर्चा",
       "Chai Par Charcha community",
       "chai charcha meetup",
-      "community meetup Noida",
-      "startup and entrepreneur meetup Noida",
+      "community conversations",
+      "ideas and collaboration community",
       "networking over chai",
+      "entrepreneur and startup meetup",
       "Pivot With Purpose",
       "Where Ideas Find a Voice",
     ],
-    locality: "Noida",
-    region: "Uttar Pradesh",
-    country: "IN",
     /** Google Search Console "HTML tag" verification code (optional). Or set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION. */
     googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
   },
@@ -104,8 +94,7 @@ export const siteConfig = {
 
   organisation: {
     name: "Pivot With Purpose",
-    /** TODO: add the organisation's website if it should be linked. */
-    url: "",
+    url: "https://www.pivotwithpurpose.net",
   },
 
   /** Year the community started hosting — used only for the copyright range. */

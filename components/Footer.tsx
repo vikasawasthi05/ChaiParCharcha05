@@ -10,6 +10,16 @@ export function Footer() {
       ? `${siteConfig.copyrightFromYear}–${year}`
       : `${year}`;
   const org = siteConfig.organisation;
+  const orgLink = (
+    <a
+      href={org.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline-offset-4 hover:underline"
+    >
+      {org.name}
+    </a>
+  );
 
   return (
     <footer className="bg-forest text-cream">
@@ -70,20 +80,14 @@ export function Footer() {
           </ul>
           <p className="mt-8 text-sm text-cream/75">A community initiative by</p>
           <p className="font-display text-lg font-semibold">
-            {org.url ? (
-              <a href={org.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                {org.name}
-              </a>
-            ) : (
-              org.name
-            )}
+            {orgLink}
           </p>
         </div>
       </div>
       <div className="border-t border-cream/15">
         <p className="mx-auto max-w-6xl px-5 py-5 text-sm text-cream/65 sm:px-8">
           © {range} {siteConfig.name} (also searched as Chai Pe Charcha · <span lang="hi">चाय पर चर्चा</span>
-          ). A community initiative by {org.name}. All rights reserved.
+          ). A community initiative by {orgLink}. All rights reserved.
         </p>
       </div>
     </footer>

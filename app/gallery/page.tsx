@@ -12,7 +12,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Moments & Gallery",
   description:
-    "Photographs from Chai Par Charcha (Chai Pe Charcha) meetups in Noida — real conversations, friendships and community moments.",
+    "Photographs from Chai Par Charcha (Chai Pe Charcha) gatherings — real conversations, friendships and community moments.",
   alternates: { canonical: "/gallery" },
 };
 

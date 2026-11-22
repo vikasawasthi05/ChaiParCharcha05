@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: siteConfig.seo.homeDescription,
   applicationName: siteConfig.name,
   keywords: [...siteConfig.seo.keywords],
-  authors: [{ name: siteConfig.organisation.name }],
+  authors: [{ name: siteConfig.organisation.name, url: siteConfig.organisation.url }],
   creator: siteConfig.organisation.name,
   publisher: siteConfig.organisation.name,
   category: "community",
@@ -59,12 +59,12 @@ const organisationJsonLd = {
   description: siteConfig.description,
   url: siteConfig.url,
   logo: new URL("/images/brand/chai-par-charcha-logo.png", siteConfig.url).toString(),
-  areaServed: {
-    "@type": "City",
-    name: siteConfig.seo.locality,
-  },
   sameAs: [linkedin, instagram].filter(Boolean),
-  parentOrganization: { "@type": "Organization", name: siteConfig.organisation.name },
+  parentOrganization: {
+    "@type": "Organization",
+    name: siteConfig.organisation.name,
+    url: siteConfig.organisation.url,
+  },
 };
 
 // Tells search engines the site's name and its alternate spellings.

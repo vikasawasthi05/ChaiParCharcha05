@@ -11,9 +11,9 @@ import { getEvents } from "@/lib/events";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Events & Meetups in Noida",
+  title: "Events & Conversations",
   description:
-    "Upcoming and past Chai Par Charcha (Chai Pe Charcha) meetups in Noida — dates, venues, speakers and discussion themes.",
+    "Upcoming and past Chai Par Charcha (Chai Pe Charcha) conversations — dates, venues, speakers and discussion themes.",
   alternates: { canonical: "/events" },
 };
 
@@ -41,12 +41,16 @@ function eventJsonLd(e: CpcEvent, upcoming: boolean) {
           location: {
             "@type": "Place",
             name: e.venue.name,
-            address: e.venue.address ?? siteConfig.seo.locality,
+            address: e.venue.address ?? e.venue.name,
           },
         }
       : {}),
     image: [new URL(e.posters[0].src, siteConfig.url).toString()],
-    organizer: { "@type": "Organization", name: siteConfig.organisation.name, url: siteConfig.url },
+    organizer: {
+      "@type": "Organization",
+      name: siteConfig.organisation.name,
+      url: siteConfig.organisation.url,
+    },
     ...(upcoming && siteConfig.registrationUrl
       ? { url: siteConfig.registrationUrl }
       : {}),
