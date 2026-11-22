@@ -54,6 +54,7 @@ export function Footer() {
                 <LinkedInIcon className="h-5 w-5" />
               </a>
             </li>
+            {siteConfig.social.instagram ? (
             <li>
               <a
                 href={siteConfig.social.instagram}
@@ -65,6 +66,7 @@ export function Footer() {
                 <InstagramIcon className="h-5 w-5" />
               </a>
             </li>
+            ) : null}
           </ul>
           <p className="mt-8 text-sm text-cream/75">A community initiative by</p>
           <p className="font-display text-lg font-semibold">

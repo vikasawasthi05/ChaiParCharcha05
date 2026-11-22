@@ -29,7 +29,9 @@ export const siteConfig = {
    * To move to a native form later: point `registerHref()` in lib/events.ts
    * to an internal route (e.g. /join/register) — no component changes needed.
    */
-  registrationUrl: process.env.NEXT_PUBLIC_REGISTRATION_URL ?? "",
+  registrationUrl:
+    process.env.NEXT_PUBLIC_REGISTRATION_URL ||
+    "https://docs.google.com/forms/d/e/1FAIpQLSfDqNM-iudBVpJ4oc2-B0dvqKqNqYFVJGnNLWL8iBezHpRcZg/viewform",
 
   /** Timezone used to decide whether an event is upcoming or past. */
   timezone: "Asia/Kolkata",
@@ -55,10 +57,11 @@ export const siteConfig = {
     { label: "Join", href: "/join" },
   ],
 
-  /** TODO: replace with the community's real profile URLs. */
+  
   social: {
-    linkedin: "https://www.linkedin.com/",
-    instagram: "https://www.instagram.com/",
+    linkedin: "https://www.linkedin.com/company/pivotwithpurposedotnet",
+    /** Leave empty to hide the Instagram icon; add the URL when the account is ready. */
+    instagram: "" as string,
   },
 
   organisation: {
