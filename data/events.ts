@@ -69,6 +69,37 @@ const CHAAYOS_LOGIX = {
 
 export const events: CpcEvent[] = [
   {
+    slug: "cpc-12-aadom-book-launch",
+    number: 12,
+    title: "AADOM™: The Agile AI Decision Operating Model",
+    subtitle: "Book Launch & Conversation",
+    dateISO: "2026-12-12",
+    time: "12:00 PM onwards",
+    venue: {
+      name: "OFFICE 2.0",
+      address:
+        "20th Floor, Hope Tower, Galaxy Blue Sapphire Plaza, Greater Noida West Road, Haibatpur, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201016",
+    },
+    theme: "Humans Design. AI Amplifies.",
+    summary:
+      "AADOM™, The Agile AI Decision Operating Model, is a practical framework for deciding where AI should assist and where humans must keep decision authority and accountability. It shows how organisations can bring AI into Agile and enterprise decision-making responsibly.",
+    speakers: [
+      {
+        name: "Deepak Chowdhry",
+        role: "Author · Founder, Knovexa",
+        bio: "Knovexa is a free learning platform with short video series and an AI learning buddy that helps people learn, light up and lead in the age of AI.",
+      },
+    ],
+    posters: [
+      {
+        src: "/posters/cpc-12-aadom-book-launch.png",
+        width: 1536,
+        height: 1024,
+        alt: "Poster for Chai Par Charcha #12: Book Launch and Conversation on AADOM, The Agile AI Decision Operating Model, with Deepak Chowdhry, Saturday 12 December 2026, 12:00 PM onwards, OFFICE 2.0, Greater Noida",
+      },
+    ],
+  },
+  {
     slug: "cpc-11-enterprise-and-b2b-sales",
     number: 11,
     title: "Enterprise & B2B Sales",
